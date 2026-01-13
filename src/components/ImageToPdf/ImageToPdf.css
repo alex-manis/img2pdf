@@ -1,0 +1,259 @@
+.image-to-pdf {
+  flex: 1;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  transition: background 0.3s ease;
+}
+
+.image-to-pdf__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px var(--shadow-color);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-to-pdf__title {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.image-to-pdf__upload-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.image-to-pdf__file-input {
+  display: none;
+}
+
+.image-to-pdf__upload-button {
+  padding: 0.75rem 2rem;
+  background: var(--gradient-start);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.image-to-pdf__upload-button:hover:not(.disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.image-to-pdf__upload-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.image-to-pdf__error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--error-border);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.image-to-pdf__error-content {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.image-to-pdf__error-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.image-to-pdf__error-text {
+  flex: 1;
+  line-height: 1.6;
+  white-space: pre-line;
+  word-wrap: break-word;
+}
+
+.image-to-pdf__preview-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.image-to-pdf__preview-item {
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.image-to-pdf__preview-item:hover {
+  border-color: var(--gradient-start);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.image-to-pdf__preview-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* Square aspect ratio */
+  background: var(--bg-secondary);
+  transition: background-color 0.3s ease;
+}
+
+.image-to-pdf__preview-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-to-pdf__remove-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2rem;
+  height: 2rem;
+  background: rgba(255, 0, 0, 0.8);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.image-to-pdf__remove-button:hover:not(:disabled) {
+  background: rgba(255, 0, 0, 1);
+  transform: scale(1.1);
+}
+
+.image-to-pdf__remove-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.image-to-pdf__preview-info {
+  padding: 1rem;
+}
+
+.image-to-pdf__preview-name {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.image-to-pdf__preview-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.image-to-pdf__control-button {
+  padding: 0.5rem 1rem;
+  background: var(--gradient-start);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  min-width: 3rem;
+}
+
+.image-to-pdf__control-button:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+}
+
+.image-to-pdf__control-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.image-to-pdf__actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.image-to-pdf__clear-button,
+.image-to-pdf__convert-button {
+  padding: 0.875rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.image-to-pdf__clear-button {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.image-to-pdf__clear-button:hover:not(:disabled) {
+  background: var(--border-color);
+}
+
+.image-to-pdf__convert-button {
+  background: var(--gradient-start);
+  color: white;
+}
+
+.image-to-pdf__convert-button:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 126, 0.4);
+}
+
+.image-to-pdf__clear-button:disabled,
+.image-to-pdf__convert-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.image-to-pdf__empty-state {
+  text-align: center;
+  color: var(--text-tertiary);
+  padding: 3rem;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
